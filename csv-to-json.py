@@ -1,0 +1,9 @@
+import sys
+import csv
+import json
+
+if len(sys.argv) < 2: raise SystemExit
+reader = csv.DictReader(open(sys.argv[1]))
+print(json.dumps([row for row in reader], indent=2))
+
+# usage: python3 csv-to-json.py mockData.csv > outputData.json
